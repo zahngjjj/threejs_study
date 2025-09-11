@@ -5,6 +5,7 @@
 import * as THREE from 'three'
 import { onMounted, ref } from 'vue'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import * as dat from 'dat.gui'
 
 const screenDom = ref(null)
 onMounted(() => {
@@ -54,19 +55,143 @@ const init = () => {
   const axesHelper = new THREE.AxesHelper(5)
   scene.add(axesHelper)
 
+  // GUI控制参数
+  const guiParams = {
+    color: '#fabf14',
+    rotationSpeedX: 0.01,
+    rotationSpeedZ: 0.01,
+    scale: 0.5,
+    animationSpeed: 0.0001,
+    showAxes: true,
+    wireframe: false,
+    width: 1,
+    height: 1,
+    depth: 1,
+    enterFullscreen: () => {
+      if (screenDom.value.requestFullscreen) {
+        screenDom.value.requestFullscreen()
+      } else if (screenDom.value.webkitRequestFullscreen) {
+        screenDom.value.webkitRequestFullscreen()
+      } else if (screenDom.value.msRequestFullscreen) {
+        screenDom.value.msRequestFullscreen()
+      }
+    },
+    exitFullscreen: () => {
+      if (document.exitFullscreen) {
+        document.exitFullscreen()
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen()
+      } else if (document.msExitFullscreen) {
+        document.msExitFullscreen()
+      }
+    }
+  }
+
+  // 创建GUI
+  const gui = new dat.GUI()
+
+  // 添加颜色控制
+  gui
+    .addColor(guiParams, 'color')
+    .name('立方体颜色')
+    .onChange((value) => {
+      material.color.setHex(value.replace('#', '0x'))
+    })
+
+  // 添加旋转速度控制
+  const rotationFolder = gui.addFolder('旋转控制')
+  rotationFolder
+    .add(guiParams, 'rotationSpeedX', 0, 0.1, 0.001)
+    .name('X轴旋转速度')
+  rotationFolder
+    .add(guiParams, 'rotationSpeedZ', 0, 0.1, 0.001)
+    .name('Z轴旋转速度')
+  rotationFolder.open()
+
+  // 添加缩放控制
+  gui
+    .add(guiParams, 'scale', 0.1, 2, 0.1)
+    .name('缩放大小')
+    .onChange((value) => {
+      mesh.scale.set(value, value, value)
+    })
+  // 添加线框模式控制
+  gui
+    .add(guiParams, 'wireframe')
+    .name('线框模式')
+    .onChange((value) => {
+      material.wireframe = value
+    })
+  // 添加几何体尺寸控制
+  const geometryFolder = gui.addFolder('几何体尺寸')
+  geometryFolder
+    .add(guiParams, 'width', 0.1, 5, 0.1)
+    .name('宽度')
+    .onChange((value) => {
+      // 重新创建几何体
+      mesh.geometry.dispose() // 释放旧几何体内存
+      mesh.geometry = new THREE.BoxGeometry(
+        value,
+        guiParams.height,
+        guiParams.depth
+      )
+    })
+  geometryFolder
+    .add(guiParams, 'height', 0.1, 5, 0.1)
+    .name('高度')
+    .onChange((value) => {
+      // 重新创建几何体
+      mesh.geometry.dispose() // 释放旧几何体内存
+      mesh.geometry = new THREE.BoxGeometry(
+        guiParams.width,
+        value,
+        guiParams.depth
+      )
+    })
+  geometryFolder
+    .add(guiParams, 'depth', 0.1, 5, 0.1)
+    .name('深度')
+    .onChange((value) => {
+      // 重新创建几何体
+      mesh.geometry.dispose() // 释放旧几何体内存
+      mesh.geometry = new THREE.BoxGeometry(
+        guiParams.width,
+        guiParams.height,
+        value
+      )
+    })
+  geometryFolder.open()
+  // 添加动画速度控制
+  gui.add(guiParams, 'animationSpeed', 0, 0.001, 0.00001).name('动画速度')
+
+  // 添加坐标轴显示控制
+  gui
+    .add(guiParams, 'showAxes')
+    .name('显示坐标轴')
+    .onChange((value) => {
+      axesHelper.visible = value
+    })
+
+  // 添加全屏控制
+  const fullscreenFolder = gui.addFolder('全屏控制')
+  fullscreenFolder.add(guiParams, 'enterFullscreen').name('进入全屏')
+  fullscreenFolder.add(guiParams, 'exitFullscreen').name('退出全屏')
+  fullscreenFolder.open()
+
   // 创建动画
   function animate() {
     // 旋转
-    const time = Date.now() * 0.0001
+    const time = Date.now() * guiParams.animationSpeed
 
-    mesh.rotation.x += 0.01
-    mesh.rotation.z += 0.01
+    mesh.rotation.x += guiParams.rotationSpeedX
+    mesh.rotation.z += guiParams.rotationSpeedZ
 
     mesh.position.x = Math.sin(time) * 2
     mesh.position.y = Math.cos(time) * 2
 
-    // 缩放
-    mesh.scale.set(0.5, 0.5, 0.5)
+    // 更新控制器
+    controls.update()
+
     // 渲染场景和相机
     renderer.render(scene, camera)
     requestAnimationFrame(animate)
@@ -79,6 +204,18 @@ const init = () => {
     camera.aspect = screenDom.value.clientWidth / screenDom.value.clientHeight
     renderer.setSize(screenDom.value.clientWidth, screenDom.value.clientHeight)
     camera.updateProjectionMatrix()
+  })
+
+  // 全屏状态变化监听
+  document.addEventListener('fullscreenchange', () => {
+    setTimeout(() => {
+      camera.aspect = screenDom.value.clientWidth / screenDom.value.clientHeight
+      renderer.setSize(
+        screenDom.value.clientWidth,
+        screenDom.value.clientHeight
+      )
+      camera.updateProjectionMatrix()
+    }, 100)
   })
 }
 </script>
