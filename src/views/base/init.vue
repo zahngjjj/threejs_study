@@ -1,18 +1,11 @@
-<!--
- * @Description: 
- * @Author: 笙痞77
- * @Date: 2023-05-05 10:20:56
- * @LastEditors: 笙痞77
- * @LastEditTime: 2023-07-20 14:29:49
--->
 <template>
   <div id="three-dom" ref="screenDom"></div>
 </template>
 <script setup>
 import * as THREE from 'three'
-import { onMounted, ref } from 'vue';
-import gsap from "gsap"
-import * as dat from "dat.gui"
+import { onMounted, ref } from 'vue'
+import gsap from 'gsap'
+import * as dat from 'dat.gui'
 
 const screenDom = ref(null)
 const scene = new THREE.Scene()
@@ -23,23 +16,28 @@ onMounted(() => {
 })
 /**
  * @description: 检查渲染器的canvas尺寸是不是和canvas的显示尺寸不一样
- * @param {*} renderer 
+ * @param {*} renderer
  * @return {*}
  */
 const resizeRendererToDisplaySize = (renderer) => {
-  const canvas = renderer.domElement;
-  const width = canvas.clientWidth;
-  const height = canvas.clientHeight;
-  const needResize = canvas.width !== width || canvas.height !== height;
+  const canvas = renderer.domElement
+  const width = canvas.clientWidth
+  const height = canvas.clientHeight
+  const needResize = canvas.width !== width || canvas.height !== height
   if (needResize) {
-    renderer.setSize(width, height, false);
+    renderer.setSize(width, height, false)
   }
-  return needResize;
+  return needResize
 }
 
 const init = () => {
   // 透视摄像机
-  const camera = new THREE.PerspectiveCamera(75, screenDom.value.clientWidth / screenDom.value.clientHeight, 0.1, 1000)
+  const camera = new THREE.PerspectiveCamera(
+    75,
+    screenDom.value.clientWidth / screenDom.value.clientHeight,
+    0.1,
+    1000
+  )
 
   const renderer = new THREE.WebGLRenderer({
     antialias: true // 反锯齿
@@ -50,7 +48,7 @@ const init = () => {
 
   // 贴纹理
   const textureLoader = new THREE.TextureLoader()
-  const loaderTexture = textureLoader.load("/images/wall.jpg")
+  const loaderTexture = textureLoader.load('/images/wall.jpg')
   // 以图片中心旋转45度
   loaderTexture.center.set(0.5, 0.5)
   loaderTexture.rotation = Math.PI / 4
@@ -63,14 +61,14 @@ const init = () => {
   camera.position.z = 5
 
   // 加光线
-  const lightColor = 0xFFFFFF
+  const lightColor = 0xffffff
   const intensity = 1
   const light = new THREE.DirectionalLight(lightColor, intensity)
   light.position.set(-1, 2, 4)
   scene.add(light)
 
   // 添加控制器
-  gui.add(cube.position, "x").min(0).max(5)
+  gui.add(cube.position, 'x').min(0).max(5)
 
   // 设置动画
   // gsap.to(cube.position, {
@@ -95,18 +93,17 @@ const init = () => {
   }
   animate()
 
-  window.addEventListener("resize", () => {
+  window.addEventListener('resize', () => {
     if (resizeRendererToDisplaySize(renderer)) {
       const canvas = renderer.domElement
-      camera.aspect = canvas.clientWidth / canvas.clientHeight;
-      console.log('--', camera.aspect);
+      camera.aspect = canvas.clientWidth / canvas.clientHeight
+      console.log('--', camera.aspect)
 
       camera.updateProjectionMatrix()
       renderer.setPixelRatio(window.devicePixelRatio)
     }
   })
 }
-
 </script>
 <style lang="less" scoped>
 #three-dom {

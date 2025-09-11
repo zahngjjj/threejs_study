@@ -1,25 +1,23 @@
-<!--
- * @Description: 
- * @Author: 笙痞77
- * @Date: 2023-07-21 11:19:23
- * @LastEditors: 笙痞77
- * @LastEditTime: 2023-07-21 14:04:21
--->
 <template>
   <div class="container" ref="container"></div>
 </template>
 <script setup>
 import { onMounted, ref } from 'vue'
-import * as THREE from "three"
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+import * as THREE from 'three'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js'
 
 // 场景
-const scene = new THREE.Scene();
+const scene = new THREE.Scene()
 // 初始化相机
-const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
+const camera = new THREE.PerspectiveCamera(
+  75,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  1000
+)
 // 设置相机位置
-camera.position.z = 0.1;
+camera.position.z = 0.1
 // 渲染器
 const renderer = new THREE.WebGLRenderer()
 
@@ -42,7 +40,6 @@ const render = () => {
 
 // 添加立方体
 // const geometry = new THREE.BoxGeometry(10, 10, 10);
-
 
 // // 客厅图片
 // const imgArr = ["4_l", "4_r", "4_u", "4_d", "4_b", "4_f",]
@@ -69,8 +66,8 @@ const render = () => {
 
 // 添加球
 const globeGeo = new THREE.SphereGeometry(5, 32, 32)
-const loader = new RGBELoader();
-loader.load("/textures/Living.hdr", (texture) => {
+const loader = new RGBELoader()
+loader.load('/textures/Living.hdr', (texture) => {
   const material = new THREE.MeshBasicMaterial({
     map: texture
   })
@@ -78,9 +75,8 @@ loader.load("/textures/Living.hdr", (texture) => {
   sphere.geometry.scale(1, 1, -1)
   scene.add(sphere)
 })
-
 </script>
-<style lang='less' scoped>
+<style lang="less" scoped>
 .container {
   height: 100vh;
   width: 100vw;

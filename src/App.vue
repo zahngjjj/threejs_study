@@ -1,10 +1,3 @@
-<!--
- * @Description: 
- * @Author: 笙痞77
- * @Date: 2023-05-05 10:10:02
- * @LastEditors: 笙痞77
- * @LastEditTime: 2023-05-05 14:20:00
--->
 <script setup></script>
 <template>
   <el-container>
