@@ -57,7 +57,16 @@ const routes = [
 
         }
       },
-      
+      {
+        path: 'meshBasicMaterial',
+        name: "MeshBasicMaterial",
+        component: () => import("@/views/base/MeshBasicMaterial.vue"),
+        meta: {
+          title: "MeshBasicMaterial",
+          activePath: "/base/meshBasicMaterial"
+
+        }
+      },
       {
         path: 'load3Dmodel',
         name: "base_load3Dmodel",

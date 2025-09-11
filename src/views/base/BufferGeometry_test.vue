@@ -87,6 +87,7 @@ const init = () => {
   const material1 = new THREE.MeshBasicMaterial({
     color: 0xff0000, // 红色
     side: THREE.DoubleSide
+    // wireframe: true // 材质变成线框
   })
 
   const material2 = new THREE.MeshBasicMaterial({
