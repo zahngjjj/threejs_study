@@ -68,6 +68,38 @@ const routes = [
         }
       },
       {
+        path: 'fog',
+        name: "Fog",
+        component: () => import("@/views/base/fog.vue"),
+        meta: {
+          title: "雾",
+          activePath: "/base/fog"
+
+        }
+      },
+
+      {
+        path: 'clickEvent',
+        name: "ClickEvent",
+        component: () => import("@/views/base/clickEvent.vue"),
+        meta: {
+          title: "点击事件",
+          activePath: "/base/clickEvent"
+
+        }
+      },
+      
+      {
+        path: 'tween',
+        name: "Tween",
+        component: () => import("@/views/base/tween.vue"),
+        meta: {
+          title: "补间动画",
+          activePath: "/base/tween"
+
+        }
+      },
+      {
         path: 'load3Dmodel',
         name: "base_load3Dmodel",
         component: () => import("@/views/base/load3Dmodel.vue"),
@@ -86,7 +118,7 @@ const routes = [
           activePath: "/base/skybox"
 
         }
-      }
+      },
 
     ]
 

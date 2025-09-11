@@ -6,6 +6,8 @@ import * as THREE from 'three'
 import { onMounted, ref } from 'vue'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import dingzhiImage from '@/assets/images/common/dingzhi.webp'
+// 引入hdr 全景图片加载器
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js'
 
 const screenDom = ref(null)
 const init = () => {
@@ -34,6 +36,15 @@ const init = () => {
   const textureLoader = new THREE.TextureLoader()
   // 加载纹理
   const texture = textureLoader.load(dingzhiImage)
+
+  const rgbaLoader = new RGBELoader()
+
+  rgbaLoader.load('./hdr/german_town_street_4k.hdr', envMap => {
+    // 设置球形
+    envMap.mapping = THREE.EquirectangularReflectionMapping
+    scene.background = envMap
+    scene.environment = envMap
+  })
 
   const geometry = new THREE.PlaneGeometry(2, 2)
   const material = new THREE.MeshBasicMaterial({
